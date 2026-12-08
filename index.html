@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mega Sale Store - Online Shopping</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+      line-height: 1.5;
+    }
+
+    /* Top Offer & Countdown Bar */
+    .top-banner {
+      background: linear-gradient(90deg, #b91c1c, #e11d48);
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .timer-badge {
+      background: #fef08a;
+      color: #7f1d1d;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 800;
+      margin-left: 6px;
+      display: inline-block;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Container */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .trust-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .trust-pill strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sale-tag {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      background: #f1f5f9;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--success);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .product-body {
+      padding: 14px;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rating {
+      font-size: 12px;
+      color: #d97706;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sale-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mrp-price {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .cod-tag {
+      font-size: 11px;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Views (Store / Cart & Checkout / Track Order) */
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Cart & Checkout Box */
+    .card-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--secondary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px; /* Prevents iOS auto-zoom on focus */
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Trust Footer */
+    .trust-footer {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .trust-footer h4 {
+      color: var(--secondary);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .reviews-box {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    /* Sticky Bottom Cart Bar */
+    .sticky-cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--secondary);
+      color: #fff;
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 99;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    }
+
+    .sticky-cart-bar button {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Order Status Card */
+    .status-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sale Countdown Banner -->
+  <div class="top-banner">
+    🔥 MEGA FESTIVE SALE: 50% OFF + FREE COD! Ends in <span class="timer-badge" id="countdown">01:59:59</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand" onclick="switchView('storeView')">🛍️ Bharat<span>Mart</span></div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="switchView('trackView')">📦 My Orders</button>
+      <button class="icon-btn" onclick="switchView('checkoutView')">🛒 Cart <span class="cart-count" id="headerCartCount">0</span></button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- VIEW 1: PRODUCT STORE -->
+    <div id="storeView" class="view-section active">
+      <div class="trust-strip">
+        <div class="trust-pill"><strong>🚚</strong>Free Delivery</div>
+        <div class="trust-pill"><strong>💵</strong>Cash on Delivery</div>
+        <div class="trust-pill"><strong>🔄</strong>7-Day Return</div>
+      </div>
+
+      <div class="section-title">
+        <span>Trending Deals Today</span>
+        <span class="sale-tag">LIMITED STOCK</span>
+      </div>
+
+      <div class="product-grid" id="productList"></div>
+
+      <!-- Customer Reviews -->
+      <div class="reviews-box">
+        <strong>⭐⭐⭐⭐⭐ Verified Customer Reviews (4.8/5)</strong>
+        <p style="margin-top:6px;">"Product quality bilkul photo jaisi hai, 4 din mein MP mein delivery mil gayi. COD option best hai." — <b>Pooja Sharma, Indore</b></p>
+        <p style="margin-top:6px;">"Price ke hisaab se bahut badhiya fabric aur packing hai." — <b>Rahul Verma, Jaipur</b></p>
+      </div>
+
+      <!-- Trust Footer -->
+      <div class="trust-footer">
+        <h4>🔒 100% Safe & Trusted Shopping</h4>
+        <p>• Pay only when your order arrives at your doorstep (Cash on Delivery).</p>
+        <p>• Direct WhatsApp & Call confirmation before dispatch.</p>
+        <p>• Easy 7-day replacement & return support.</p>
+      </div>
+    </div>
+
+    <!-- VIEW 2: CART & CHECKOUT FORM -->
+    <div id="checkoutView" class="view-section">
+      <button class="icon-btn" style="margin-bottom:12px;" onclick="switchView('storeView')">← Back to Products</button>
+
+      <div class="card-box">
+        <div class="section-title"><span>🛒 Your Cart</span></div>
+        <div id="cartItemsContainer"></div>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; font-weight:800; font-size:16px;">
+          <span>Total Payable (COD):</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+
+      <div class="card-box" id="shippingFormBox">
+        <div class="section-title"><span>📍 Delivery & Shipping Details</span></div>
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-group">
+            <label for="fullName">Full Name (पूरा नाम) *</label>
+            <input type="text" id="fullName" placeholder="e.g. Rajesh Kumar" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mobileNumber">Mobile Number / WhatsApp (10 Digits) *</label>
+            <input type="tel" id="mobileNumber" pattern="[0-9]{10}" maxlength="10" placeholder="e.g. 9876543210" required />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Full Delivery Address (मकान नं, गली, मोहल्ला, लैंडमार्क) *</label>
+            <textarea id="address" rows="2" placeholder="House No., Street, Landmark, Village/Area" required></textarea>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="city">City / District (शहर/जिला) *</label>
+              <input type="text" id="city" placeholder="e.g. Dewas / Indore" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pincode">PIN Code (पिन कोड) *</label>
+              <input type="tel" id="pincode" pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 455001" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="stateSelect">State / Union Territory (राज्य चुनें) *</label>
+            <select id="stateSelect" required>
+              <option value="">-- Select State / UT --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMode">Payment Method *</label>
+            <select id="paymentMode">
+              <option value="Cash on Delivery (COD)">Cash on Delivery (COD) - Free</option>
+              <option value="UPI / Online (On Confirmation Call)">UPI / Online (Pay on Confirmation)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary" id="placeOrderBtn">✅ Confirm Order (COD)</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- VIEW 3: ORDER TRACKING / BUYER ORDER SECTION -->
+    <div id="trackView" class="view-section">
+      <button class="icon-btn" style="margin-bottom:12px;" onclick="switchView('storeView')">← Continue Shopping</button>
+
+      <div class="card-box">
+        <div class="section-title"><span>📦 Your Order Status</span></div>
+        <div id="ordersListContainer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="sticky-cart-bar" id="stickyCartBar">
+    <div>
+      <div style="font-size:12px; opacity:0.85;" id="stickyItemCount">1 Item in Cart</div>
+      <div style="font-size:16px; font-weight:800;" id="stickyTotalPrice">₹499</div>
+    </div>
+    <button onclick="switchView('checkoutView')">Proceed to Order →</button>
+  </div>
+
+  <script>
+    // 1. SAMPLE PRODUCTS (Edit product name, price, image URL here)
+    const products = [
+      {
+        id: 1,
+        name: "Women's Embroidered Kurta & Dupatta Set",
+        desc: "Premium soft rayon fabric, festive wear, all sizes available (S, M, L, XL, XXL).",
+        mrp: 1399,
+        price: 699,
+        discount: "50% OFF",
+        rating: "4.8 ★ (412 Reviews)",
+        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Smart Fitness Watch + Wireless Earbuds Combo",
+        desc: "HD touch display, calling feature, 7-day battery backup with 1-year warranty.",
+        mrp: 1999,
+        price: 999,
+        discount: "50% OFF",
+        rating: "4.7 ★ (289 Reviews)",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Kitchen Stainless Steel 3-Tier Storage Rack",
+        desc: "Rust-proof heavy steel organizer for kitchen jars, spices, and plates.",
+        mrp: 899,
+        price: 629,
+        discount: "30% OFF",
+        rating: "4.9 ★ (530 Reviews)",
+        image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    // 2. ALL INDIAN STATES & UNION TERRITORIES
+    const indianStates = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
+      "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+      "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana",
+      "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh",
+      "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ];
+
+    // Optional: Paste your Google Apps Script Web App URL here to send orders directly to Google Sheets
+    const GOOGLE_SHEET_SCRIPT_URL = "";
+
+    let cart = [];
+
+    // Populate States Dropdown
+    function populateStates() {
+      const select = document.getElementById("stateSelect");
+      indianStates.forEach(state => {
+        const opt = document.createElement("option");
+        opt.value = state;
+        opt.textContent = state;
+        select.appendChild(opt);
+      });
+    }
+
+    // Render Product Cards
+    function renderProducts() {
+      const container = document.getElementById("productList");
+      container.innerHTML = products.map(p => `
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="discount-badge">${p.discount}</span>
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div class="product-title">${p.name}</div>
+            <div class="rating">${p.rating}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="price-row">
+              <span class="sale-price">₹${p.price}</span>
+              <span class="mrp-price">₹${p.mrp}</span>
+              <span class="cod-tag">COD Available</span>
+            </div>
+            <button class="btn-primary" onclick="addToCart(${p.id})">🛒 Add to Cart & Order</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Add Item to Cart
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const prod = products.find(p => p.id === productId);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+      switchView("checkoutView");
+    }
+
+    // Update Quantity
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    // Refresh Cart UI & Sticky Bar
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById("headerCartCount").textContent = totalItems;
+      document.getElementById("cartTotal").textContent = "₹" + totalAmount;
+
+      const stickyBar = document.getElementById("stickyCartBar");
+      if (totalItems > 0 && document.getElementById("storeView").classList.contains("active")) {
+        stickyBar.style.display = "flex";
+        document.getElementById("stickyItemCount").textContent = `${totalItems} Item(s) in Cart`;
+        document.getElementById("stickyTotalPrice").textContent = `₹${totalAmount}`;
+      } else {
+        stickyBar.style.display = "none";
+      }
+
+      const cartContainer = document.getElementById("cartItemsContainer");
+      const formBox = document.getElementById("shippingFormBox");
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `<p style="color:var(--muted); font-size:14px;">Your cart is empty. Please add a product first.</p>`;
+        formBox.style.display = "none";
+      } else {
+        formBox.style.display = "block";
+        cartContainer.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${item.name}</div>
+              <div style="color:var(--muted); font-size:13px;">₹${item.price} × ${item.qty} = <b>₹${item.price * item.qty}</b></div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span style="font-weight:700;">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // Switch Views
+    function switchView(viewId) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateCartUI();
+      if (viewId === "trackView") renderOrders();
+    }
+
+    // Submit Order
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Placing Order...";
+
+      const orderId = "ORD" + Math.floor(100000 + Math.random() * 900000);
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const itemsSummary = cart.map(i => `${i.name} (x${i.qty})`).join(", ");
+
+      const orderData = {
+        orderId: orderId,
+        date: new Date().toLocaleString("en-IN"),
+        name: document.getElementById("fullName").value.trim(),
+        mobile: document.getElementById("mobileNumber").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        pincode: document.getElementById("pincode").value.trim(),
+        state: document.getElementById("stateSelect").value,
+        payment: document.getElementById("paymentMode").value,
+        items: itemsSummary,
+        total: totalAmount,
+        status: "Order In Process (Confirmation Call Soon)"
+      };
+
+      // Save to Browser LocalStorage so buyer can immediately see order in "My Orders"
+      const existingOrders = JSON.parse(localStorage.getItem("demoOrders") || "[]");
+      existingOrders.unshift(orderData);
+      localStorage.setItem("demoOrders", JSON.stringify(existingOrders));
+
+      // Send to Google Sheet if URL is configured
+      if (GOOGLE_SHEET_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(orderData)
+          });
+        } catch (err) {
+          console.error("Sheet sync error:", err);
+        }
+      }
+
+      cart = [];
+      document.getElementById("orderForm").reset();
+      btn.disabled = false;
+      btn.textContent = "✅ Confirm Order (COD)";
+      updateCartUI();
+      alert(`🎉 Order Placed Successfully!\nOrder ID: ${orderId}\nHamari team jald hi aapko call karke order confirm kareगी.`);
+      switchView("trackView");
+    }
+
+    // Render Buyer Orders
+    function renderOrders() {
+      const container = document.getElementById("ordersListContainer");
+      const orders = JSON.parse(localStorage.getItem("demoOrders") || "[]");
+
+      if (orders.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:14px;">Abhi tak koi order place nahi kiya gaya hai.</p>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>Order #${o.orderId}</strong>
+            <span class="status-badge">⏳ ${o.status}</span>
+          </div>
+          <div style="font-size:13px; margin-bottom:4px;"><b>Items:</b> ${o.items}</div>
+          <div style="font-size:13px; margin-bottom:4px;"><b>Total:</b> ₹${o.total} (${o.payment})</div>
+          <div style="font-size:12px; color:var(--muted);"><b>Deliver To:</b> ${o.name} (${o.mobile}), ${o.address}, ${o.city}, ${o.state} - ${o.pincode}</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">Placed on: ${o.date}</div>
+        </div>
+      `).join("");
+    }
+
+    // 2-Hour Countdown Timer
+    function startCountdown() {
+      let secondsLeft = 2 * 60 * 60 - 1;
+      setInterval(() => {
+        if (secondsLeft <= 0) secondsLeft = 2 * 60 * 60;
+        const hrs = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+        const secs = String(secondsLeft % 60).padStart(2, "0");
+        document.getElementById("countdown").textContent = `${hrs}:${mins}:${secs}`;
+        secondsLeft--;
+      }, 1000);
+    }
+
+    // Initialize
+    populateStates();
+    renderProducts();
+    startCountdown();
+  </script>
+</body>
+</html>
